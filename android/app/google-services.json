@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1038092232096",
+    "project_id": "paymentgateawayapp",
+    "storage_bucket": "paymentgateawayapp.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1038092232096:android:d419a1dac37fc409a370c5",
+        "android_client_info": {
+          "package_name": "com.example.payment_gateaway_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA2umIJOKqcWJ_riX0bv6d1wUkhrOKzFJA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
