@@ -26,6 +26,8 @@ class ProductController extends GetxController {
   final TextEditingController descriptionC = TextEditingController();
   final TextEditingController categoryC = TextEditingController();
 
+  var isMobile = true.obs;
+
   @override
   void onInit() {
     super.onInit();
@@ -209,4 +211,9 @@ class ProductController extends GetxController {
     categoryC.dispose();
     super.onClose();
   }
+
+  void updateLayout(BoxConstraints constraint) {
+    isMobile.value = constraint.maxWidth < 600;
+  }
+  
 }
