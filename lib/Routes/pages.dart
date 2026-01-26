@@ -17,4 +17,5 @@ class AppPages {
       page: () => PaymentPage(),
     ),
   ];
+  
 }
