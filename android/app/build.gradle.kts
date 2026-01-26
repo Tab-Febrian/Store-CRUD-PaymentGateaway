@@ -24,7 +24,7 @@ android {
     defaultConfig {
         applicationId = "com.example.payment_gateaway_app"
 
-        minSdk = flutter.minSdkVersion
+        minSdk = 23
 
         // 🔴 WAJIB 36
         targetSdk = 36
