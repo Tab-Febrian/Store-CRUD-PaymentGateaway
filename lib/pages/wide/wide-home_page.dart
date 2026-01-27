@@ -23,14 +23,13 @@ class HomeWidePage extends StatelessWidget {
       ),
       body: Row(
         children: [
-          // ===== CONTENT =====
           Expanded(
             child: Column(
               children: [
                 Expanded(
                   child: Obx(() {
                     if (controller.isLoading.value) {
-                      return const Center(child: CircularProgressIndicator());
+                      return Center(child: CircularProgressIndicator());
                     }
 
                     if (controller.products.isEmpty) {
@@ -43,14 +42,14 @@ class HomeWidePage extends StatelessWidget {
                     }
 
                     return GridView.builder(
-                      padding: const EdgeInsets.all(24),
+                      padding: EdgeInsets.all(24),
                       itemCount: controller.products.length,
                       gridDelegate:
-                          const SliverGridDelegateWithFixedCrossAxisCount(
+                          SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: 3,
                         crossAxisSpacing: 16,
                         mainAxisSpacing: 16,
-                        childAspectRatio: 0.75,
+                        childAspectRatio: 1.1,
                       ),
                       itemBuilder: (context, index) {
                         final product = controller.products[index];
@@ -73,11 +72,10 @@ class HomeWidePage extends StatelessWidget {
                   }),
                 ),
 
-                // ===== BOTTOM BUTTON =====
                 Container(
                   width: 500,
-                  padding: const EdgeInsets.all(16),
-                  decoration: const BoxDecoration(
+                  padding: EdgeInsets.all(16),
+                  decoration: BoxDecoration(
                     color: AppColors.card,
                     border:
                         Border(top: BorderSide(color: AppColors.border)),
@@ -94,8 +92,6 @@ class HomeWidePage extends StatelessWidget {
       ),
     );
   }
-
-  // ===================== WIDGET HELPER =====================
 
   Widget productImagePicker() {
     return Obx(() {
@@ -131,8 +127,6 @@ class HomeWidePage extends StatelessWidget {
     });
   }
 
-  // ===================== DIALOG =====================
-
   void showAddProductDialog() {
     controller.clearForm();
 
@@ -144,51 +138,68 @@ class HomeWidePage extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Center(child: productImagePicker()),
-              const SizedBox(height: 16),
-
-              AppTextField(
-                  controller: controller.nameC,
-                  label: 'Nama Produk',
-                  isRequired: true),
-              const SizedBox(height: 12),
-
-              AppTextField(
-                controller: controller.priceC,
-                label: 'Harga',
-                keyboardType: TextInputType.number,
-                isRequired: true,
+              Container(
+                margin: EdgeInsets.only(top: 10, bottom: 10),
+                child: Center(
+                  child: productImagePicker()
+                )
               ),
-              const SizedBox(height: 12),
 
-              AppTextField(
-                controller: controller.stockC,
-                label: 'Stock',
-                keyboardType: TextInputType.number,
-                isRequired: true,
+              Container(
+                margin: EdgeInsets.only(bottom: 10),
+                child: AppTextField(
+                    controller: controller.nameC,
+                    label: 'Nama Produk',
+                    isRequired: true),
               ),
-              const SizedBox(height: 12),
 
-              AppTextField(
-                  controller: controller.skuC,
-                  label: 'SKU (Opsional)'),
-              const SizedBox(height: 12),
+              Container(
+                margin: EdgeInsets.only(bottom: 10),
+                child: AppTextField(
+                  controller: controller.priceC,
+                  label: 'Harga',
+                  keyboardType: TextInputType.number,
+                  isRequired: true,
+                ),
+              ),
 
-              AppTextField(
-                  controller: controller.categoryC,
-                  label: 'Kategori (Opsional)'),
-              const SizedBox(height: 12),
+              Container(
+                margin: EdgeInsets.only(bottom: 10),
+                child: AppTextField(
+                  controller: controller.stockC,
+                  label: 'Stock',
+                  keyboardType: TextInputType.number,
+                  isRequired: true,
+                ),
+              ),
 
-              AppTextField(
-                controller: controller.descriptionC,
-                label: 'Deskripsi (Opsional)',
-                maxLines: 3,
+              Container(
+                margin: EdgeInsets.only(bottom: 10),
+                child: AppTextField(
+                    controller: controller.skuC,
+                    label: 'SKU (Opsional)'),
+              ),
+
+              Container(
+                margin: EdgeInsets.only(bottom: 10),
+                child: AppTextField(
+                    controller: controller.categoryC,
+                    label: 'Kategori (Opsional)'),
+              ),
+
+              Container(
+                margin: EdgeInsets.only(bottom: 10),
+                child: AppTextField(
+                  controller: controller.descriptionC,
+                  label: 'Deskripsi (Opsional)',
+                  maxLines: 3,
+                ),
               ),
             ],
           ),
         ),
         actions: [
-          TextButton(onPressed: Get.back, child: const Text('Batal')),
+          TextButton(onPressed: Get.back, child: Text('Batal')),
           AppButton(
               text: 'Simpan', onPressed: controller.addProduct),
         ],
@@ -206,23 +217,45 @@ class HomeWidePage extends StatelessWidget {
         content: SingleChildScrollView(
           child: Column(
             children: [
-              Center(child: productImagePicker()),
-              const SizedBox(height: 16),
-              AppTextField(
-                  controller: controller.nameC,
-                  label: 'Nama Produk'),
-              AppTextField(
-                  controller: controller.priceC, label: 'Harga'),
-              AppTextField(
-                  controller: controller.stockC, label: 'Stock'),
-              AppTextField(
-                  controller: controller.skuC, label: 'SKU'),
-              AppTextField(
-                  controller: controller.categoryC,
-                  label: 'Kategori'),
-              AppTextField(
-                  controller: controller.descriptionC,
-                  label: 'Deskripsi'),
+              Container(
+                margin: EdgeInsets.only(top: 10, bottom: 10),
+                child: Center(
+                  child: productImagePicker()
+                )
+              ),
+              Container(
+                margin: EdgeInsets.only(bottom: 10),
+                child: AppTextField(
+                    controller: controller.nameC,
+                    label: 'Nama Produk'),
+              ),
+              Container(
+                margin: EdgeInsets.only(bottom: 10),
+                child: AppTextField(
+                    controller: controller.priceC, label: 'Harga'),
+              ),
+              Container(
+                margin: EdgeInsets.only(bottom: 10),
+                child: AppTextField(
+                    controller: controller.stockC, label: 'Stock'),
+              ),
+              Container(
+                margin: EdgeInsets.only(bottom: 10),
+                child: AppTextField(
+                    controller: controller.skuC, label: 'SKU'),
+              ),
+              Container(
+                margin: EdgeInsets.only(bottom: 10),
+                child: AppTextField(
+                    controller: controller.categoryC,
+                    label: 'Kategori'),
+              ),
+              Container(
+                margin: EdgeInsets.only(bottom: 10),
+                child: AppTextField(
+                    controller: controller.descriptionC,
+                    label: 'Deskripsi'),
+              ),
             ],
           ),
         ),

@@ -10,7 +10,6 @@ import 'package:payment_gateaway_app/utils/app_text_style.dart';
 class HomeMobilePage extends StatelessWidget {
   HomeMobilePage({super.key});
 
-  // ✅ Controller HARUS di sini (bukan di build)
   final ProductController controller = Get.put(ProductController());
 
   @override
@@ -77,8 +76,6 @@ class HomeMobilePage extends StatelessWidget {
     );
   }
 
-  // ===================== WIDGET HELPER =====================
-
   Widget productImagePicker() {
     return Obx(() {
       final image = controller.selectedImage.value;
@@ -110,8 +107,6 @@ class HomeMobilePage extends StatelessWidget {
       );
     });
   }
-
-  // ===================== DIALOG =====================
 
   void showAddProductDialog() {
     controller.clearForm();

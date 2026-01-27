@@ -8,7 +8,7 @@ class WideProfilePage extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.blue[50],
       body: Padding(
-        padding: const EdgeInsets.all(40),
+        padding: EdgeInsets.all(40),
         child: GridView.count(
           crossAxisCount: 2,
           crossAxisSpacing: 30,
@@ -33,10 +33,10 @@ class WideProfilePage extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
       ),
       child: Padding(
-        padding: const EdgeInsets.all(20),
+        padding: EdgeInsets.all(20),
         child: Row(
           children: [
-            const CircleAvatar(
+            CircleAvatar(
               radius: 30,
               backgroundColor: Colors.blue,
               child: Icon(
@@ -45,13 +45,15 @@ class WideProfilePage extends StatelessWidget {
                 size: 32,
               ),
             ),
-            const SizedBox(width: 20),
-            Text(
-              name,
-              style: const TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-                color: Colors.blue,
+            Container(
+              margin: EdgeInsets.only(left: 20),
+              child: Text(
+                name,
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.blue,
+                ),
               ),
             ),
           ],
