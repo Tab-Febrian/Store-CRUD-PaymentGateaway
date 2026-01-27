@@ -1,37 +1,21 @@
-import 'dart:convert';
 import 'package:get/get.dart';
-import 'package:payment_gateaway_app/models/product_model.dart';
-import 'package:http/http.dart' as http;
+import 'package:webview_flutter/webview_flutter.dart';
 
 class PaymentController extends GetxController {
-  final isLoading = false.obs;
+  final isLoading = true.obs;
+  final web = Rxn<WebViewController>();
 
-  Future<String?> createTransaction(ProductModel product) async {
-    try {
-      isLoading.value = true;
+  late final int grossAmount;
 
-      final response = await http.post(
-        Uri.parse('https://your-api.com/create-transaction'),
-        headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({
-          "order_id": "ORDER-${DateTime.now().millisecondsSinceEpoch}",
-          "gross_amount": product.price,
-          "item": {
-            "id": product.id,
-            "name": product.name,
-            "price": product.price,
-            "quantity": 1,
-          }
-        }),
-      );
+  @override
+  void onInit() {
+    super.onInit();
+    grossAmount = Get.arguments['grossAmount'];
+    startPayment();
+  }
 
-      final data = jsonDecode(response.body);
-      return data['snap_token'];
-    } catch (e) {
-      Get.snackbar('Error', e.toString());
-      return null;
-    } finally {
-      isLoading.value = false;
-    }
+  void startPayment() async {
+    // panggil backend → dapet redirect_url
+    // set WebViewController
   }
 }

@@ -8,6 +8,7 @@ import 'package:payment_gateaway_app/utils/app_text_style.dart';
 import '../components/product_card.dart';
 import '../components/app_button.dart';
 import '../components/app_text_field.dart';
+import '../controller/order_controller.dart';
 
 class HomePage extends StatelessWidget {
   HomePage({super.key});
@@ -53,8 +54,14 @@ class HomePage extends StatelessWidget {
                       showDeleteConfirm();
                     },
                     onBuy: () {
-                      controller.selectProduct(product);
-                      print('BUY ${product.name}');
+                      final orderC = Get.put(OrderController());
+                      orderC.addToOrder(product);
+
+                      Get.snackbar(
+                        'Ditambahkan',
+                        '${product.name} masuk ke order',
+                        snackPosition: SnackPosition.BOTTOM,
+                      );
                     },
                   );
                 },
@@ -120,9 +127,7 @@ class HomePage extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Center(
-                child: productImagePicker(controller),
-              ),
+              Center(child: productImagePicker(controller)),
               const SizedBox(height: 16),
 
               AppTextField(
@@ -208,9 +213,7 @@ class HomePage extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Center(
-                child: productImagePicker(controller),
-              ),
+              Center(child: productImagePicker(controller)),
               const SizedBox(height: 16),
 
               AppTextField(

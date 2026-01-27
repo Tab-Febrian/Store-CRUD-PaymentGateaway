@@ -1,36 +1,25 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:webview_flutter/webview_flutter.dart';
+import '../controller/payment_controller.dart';
 
-class MidtransPage extends StatefulWidget {
-  final String snapToken;
+class MidtransPage extends StatelessWidget {
+  MidtransPage({super.key});
 
-  const MidtransPage({super.key, required this.snapToken});
-
-  @override
-  State<MidtransPage> createState() => _MidtransPageState();
-}
-
-class _MidtransPageState extends State<MidtransPage> {
-  late final WebViewController controller;
-
-  @override
-  void initState() {
-    super.initState();
-
-    controller = WebViewController()
-      ..setJavaScriptMode(JavaScriptMode.unrestricted)
-      ..loadRequest(
-        Uri.parse(
-          'https://app.sandbox.midtrans.com/snap/v2/vtweb/${widget.snapToken}',
-        ),
-      );
-  }
+  final PaymentController controller =
+      Get.put(PaymentController());
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Pembayaran')),
-      body: WebViewWidget(controller: controller),
+      appBar: AppBar(title: const Text('Midtrans')),
+      body: Obx(() {
+        if (controller.isLoading.value ||
+            controller.web.value == null) {
+          return const Center(child: CircularProgressIndicator());
+        }
+        return WebViewWidget(controller: controller.web.value!);
+      }),
     );
   }
 }
