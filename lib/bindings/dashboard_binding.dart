@@ -1,10 +1,11 @@
 import 'package:get/get.dart';
 import 'package:payment_gateaway_app/controller/dashboard_controller.dart';
+import 'package:payment_gateaway_app/payment/payment_controller.dart';
 
-class DashboardBinding extends Bindings{
+class DashboardBinding extends Bindings {
   @override
   void dependencies() {
-    Get.lazyPut<DashboardController>(() => DashboardController(),);
+    Get.put(DashboardController(), permanent: true);
+    Get.put(PaymentController(), permanent: true);
   }
-
 }
